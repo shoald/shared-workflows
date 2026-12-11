@@ -3,7 +3,7 @@
      2. Write the description and fill in "Getting started".
      3. Delete this comment. -->
 
-# repo-name
+# shared-workflows
 
 What this repo does and where it fits in Shoald, in one or two sentences.
 

@@ -4,7 +4,7 @@ Reusable GitHub Actions workflows. Callers reference `@main`, so a change here r
 
 ## Workflows
 
-- `checks.yml`: Checks that every repo runs, whatever its language. It runs typos and zizmor.
+- `checks.yml`: Checks that every repo runs, whatever its language. It runs typos and zizmor, and on PRs it checks that the title follows the commit format.
 
 ## Usage
 
@@ -15,6 +15,7 @@ name: checks
 
 on:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
 

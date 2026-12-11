@@ -3,6 +3,7 @@ name: checks
 on:
   workflow_call:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
 
@@ -21,6 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
+
   zizmor:
     runs-on: ubuntu-latest
     steps:
@@ -31,3 +33,16 @@ jobs:
         with:
           advanced-security: false
           annotations: true
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the PR title format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ ! "$TITLE" =~ ^[a-z0-9./-]+:\ .+ ]]; then
+            echo "::error::The PR title must look like 'area: description'. It becomes the commit message on main."
+            exit 1
+          fi

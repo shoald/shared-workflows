@@ -24,8 +24,11 @@ permissions:
 
 jobs:
   checks:
-    uses: shoald/shared-workflows/.github/workflows/checks.yml@main
+    # @main on purpose: changes in shared-workflows should reach every repo at once.
+    uses: shoald/shared-workflows/.github/workflows/checks.yml@main # zizmor: ignore[unpinned-uses]
 ```
+
+zizmor flags references that aren't pinned to a SHA. The comment at the end of the `uses` line tells it that `@main` is on purpose here.
 
 ## Contributing
 

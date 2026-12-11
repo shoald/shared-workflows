@@ -1,24 +1,33 @@
-<!-- Created from template-base. Before your first PR:
-     1. If you didn't use `gh shoald new`, replace "repo-name" below.
-     2. Write the description and fill in "Getting started".
-     3. Delete this comment. -->
-
 # shared-workflows
 
-What this repo does and where it fits in Shoald, in one or two sentences.
+Reusable GitHub Actions workflows. Callers reference `@main`, so a change here reaches every repo on its next run.
 
-## Getting started
+## Workflows
 
-### Requirements
+- `checks.yml`: Checks that every repo runs, whatever its language. It runs typos and zizmor.
 
-- Tools and versions needed to work on this repo.
+## Usage
 
-### Run locally
+Add this file to a repo as `.github/workflows/checks.yml`:
 
-    # commands to install, build, and run
+```yaml
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: shoald/shared-workflows/.github/workflows/checks.yml@main
+```
 
 ## Contributing
 
-- [Writing commits](https://github.com/shoald/.github-private/blob/main/docs/commits.md)
-- [Pull requests and code review](https://github.com/shoald/.github-private/blob/main/docs/pull-requests.md)
-- [Architecture decisions](docs/adr) for this repo
+A change here runs in every repo at once. Open a PR, and merge it only after the checks pass.
+
+Decisions about this repo are recorded in [docs/adr](docs/adr).

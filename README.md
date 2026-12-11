@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 jobs:
-  checks:
+  shared:
     # @main on purpose: changes in shared-workflows should reach every repo at once.
     uses: shoald/shared-workflows/.github/workflows/checks.yml@main # zizmor: ignore[unpinned-uses]
 ```
